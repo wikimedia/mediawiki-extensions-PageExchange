@@ -22,7 +22,10 @@
 	},
 	"HookHandlers": {
 		"main": {
-			"class": "PXHooks"
+			"class": "PXHooks",
+			"services": [
+				"ConnectionProvider"
+			]
 		},
 		"schema": {
 			"class": "MediaWiki\\Extension\\PageExchange\\SchemaHooks"
@@ -35,7 +38,12 @@
 		"AdminLinks": "main"
 	},
 	"SpecialPages": {
-		"Packages": "SpecialPackages"
+		"Packages": {
+			"class": "SpecialPackages",
+			"services": [
+				"ConnectionProvider"
+			]
+		}
 	},
 	"JobClasses": {
 		"pageExchangeCreatePage": "PXCreatePageJob"
@@ -99,7 +107,12 @@
 		}
 	},
 	"APIModules": {
-		"pxinstallpackage": "PXInstallPackageAPI",
+		"pxinstallpackage": {
+			"class": "PXInstallPackageAPI",
+			"services": [
+				"ConnectionProvider"
+			]
+		},
 		"pxupdatepackage": "PXUpdatePackageAPI",
 		"pxuninstallpackage": "PXUninstallPackageAPI"
 	},

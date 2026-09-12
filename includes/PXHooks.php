@@ -1,9 +1,16 @@
 <?php
 
+use Wikimedia\Rdbms\IConnectionProvider;
+
 class PXHooks implements
 	\MediaWiki\ResourceLoader\Hook\ResourceLoaderSiteModulePagesHook,
 	\MediaWiki\ResourceLoader\Hook\ResourceLoaderSiteStylesModulePagesHook
 {
+
+	public function __construct(
+		private readonly IConnectionProvider $dbProvider,
+	) {
+	}
 
 	/**
 	 * Called by the MediaWiki "ResourceLoaderSiteModulePages" hook.
@@ -11,7 +18,7 @@ class PXHooks implements
 	public function onResourceLoaderSiteModulePages( $skin, array &$pages ): void {
 		$jsPages = [];
 
-		$dbr = PXUtils::getReadDB();
+		$dbr = $this->dbProvider->getReplicaDatabase();
 		$res = $dbr->select( 'px_packages', 'pxp_js_pages', 'pxp_js_pages IS NOT NULL', __METHOD__ );
 		while ( $row = $res->fetchRow() ) {
 			$curJSPages = explode( ',', $row[0] );
@@ -35,7 +42,7 @@ class PXHooks implements
 	public function onResourceLoaderSiteStylesModulePages( $skin, array &$pages ): void {
 		$cssPages = [];
 
-		$dbr = PXUtils::getReadDB();
+		$dbr = $this->dbProvider->getReplicaDatabase();
 		$res = $dbr->select( 'px_packages', 'pxp_css_pages', 'pxp_css_pages IS NOT NULL', __METHOD__ );
 		while ( $row = $res->fetchRow() ) {
 			$curCSSPages = explode( ',', $row[0] );

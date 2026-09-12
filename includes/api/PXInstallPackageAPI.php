@@ -1,10 +1,17 @@
 <?php
 
+use MediaWiki\Api\ApiMain;
+use Wikimedia\Rdbms\IConnectionProvider;
+
 class PXInstallPackageAPI extends ApiBase {
 
 	private $mInstalledExtensions = [];
 
-	public function __construct( $query, $moduleName ) {
+	public function __construct(
+		ApiMain $query,
+		string $moduleName,
+		private readonly IConnectionProvider $dbProvider,
+	) {
 		parent::__construct( $query, $moduleName );
 	}
 
@@ -27,7 +34,7 @@ class PXInstallPackageAPI extends ApiBase {
 	}
 
 	private function getRemotePackage( $packageID ) {
-		$dbr = PXUtils::getReadDB();
+		$dbr = $this->dbProvider->getReplicaDatabase();
 		$res = $dbr->select( 'px_packages', 'pxp_global_id', '', __METHOD__ );
 		$installedPackageIDs = [];
 		while ( $row = $res->fetchRow() ) {

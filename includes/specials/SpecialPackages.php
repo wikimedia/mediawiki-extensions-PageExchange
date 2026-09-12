@@ -6,6 +6,7 @@
  */
 
 use MediaWiki\Html\Html;
+use Wikimedia\Rdbms\IConnectionProvider;
 
 class SpecialPackages extends SpecialPage {
 
@@ -15,7 +16,9 @@ class SpecialPackages extends SpecialPage {
 	private $mNonMatchingPackages = [];
 	private $mUnusablePackages = [];
 
-	public function __construct() {
+	public function __construct(
+		private readonly IConnectionProvider $dbProvider,
+	) {
 		parent::__construct( 'Packages' );
 	}
 
@@ -173,7 +176,7 @@ class SpecialPackages extends SpecialPage {
 
 		$fileURL = $packageFiles[$fileNum - 1];
 
-		$dbr = PXUtils::getReadDB();
+		$dbr = $this->dbProvider->getReplicaDatabase();
 		$res = $dbr->select( 'px_packages', 'pxp_global_id', '', __METHOD__ );
 		$installedPackageIDs = [];
 		while ( $row = $res->fetchRow() ) {
