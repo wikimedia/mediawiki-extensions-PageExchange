@@ -20,11 +20,16 @@
 			"pageexchange": true
 		}
 	},
+	"HookHandlers": {
+		"main": {
+			"class": "PXHooks"
+		}
+	},
 	"Hooks": {
-		"LoadExtensionSchemaUpdates": "PXHooks::describeDBSchema",
-		"ResourceLoaderSiteModulePages": "PXHooks::loadJSPages",
-		"ResourceLoaderSiteStylesModulePages": "PXHooks::loadCSSPages",
-		"AdminLinks": "PXHooks::addToAdminLinks"
+		"LoadExtensionSchemaUpdates": "main",
+		"ResourceLoaderSiteModulePages": "main",
+		"ResourceLoaderSiteStylesModulePages": "main",
+		"AdminLinks": "main"
 	},
 	"SpecialPages": {
 		"Packages": "SpecialPackages"

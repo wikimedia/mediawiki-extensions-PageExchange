@@ -1,19 +1,21 @@
 <?php
 
-class PXHooks {
+class PXHooks implements
+	\MediaWiki\Installer\Hook\LoadExtensionSchemaUpdatesHook,
+	\MediaWiki\ResourceLoader\Hook\ResourceLoaderSiteModulePagesHook,
+	\MediaWiki\ResourceLoader\Hook\ResourceLoaderSiteStylesModulePagesHook
+{
 
-	public static function describeDBSchema( DatabaseUpdater $updater ) {
+	public function onLoadExtensionSchemaUpdates( $updater ) {
 		// DB updates.
 		// For now, there's just a single SQL file for all DB types.
 		$updater->addExtensionTable( 'px_packages', __DIR__ . "/../PageExchange.sql" );
-
-		return true;
 	}
 
 	/**
 	 * Called by the MediaWiki "ResourceLoaderSiteModulePages" hook.
 	 */
-	public static function loadJSPages( $skin, &$pages ) {
+	public function onResourceLoaderSiteModulePages( $skin, array &$pages ): void {
 		$jsPages = [];
 
 		$dbr = PXUtils::getReadDB();
@@ -32,13 +34,12 @@ class PXHooks {
 		foreach ( $jsPages as $jsPage ) {
 			$pages['MediaWiki:' . $jsPage] = [ 'type' => 'script' ];
 		}
-		return true;
 	}
 
 	/**
 	 * Called by the MediaWiki "ResourceLoaderSiteStylesModulePages" hook.
 	 */
-	public static function loadCSSPages( $skin, &$pages ) {
+	public function onResourceLoaderSiteStylesModulePages( $skin, array &$pages ): void {
 		$cssPages = [];
 
 		$dbr = PXUtils::getReadDB();
@@ -56,7 +57,6 @@ class PXHooks {
 		foreach ( $cssPages as $cssPage ) {
 			$pages['MediaWiki:' . $cssPage] = [ 'type' => 'style' ];
 		}
-		return true;
 	}
 
 	/**
@@ -65,7 +65,7 @@ class PXHooks {
 	 * @param ALTree &$adminLinksTree
 	 * @return bool
 	 */
-	public static function addToAdminLinks( ALTree &$adminLinksTree ) {
+	public function onAdminLinks( ALTree &$adminLinksTree ) {
 		$generalSection = $adminLinksTree->getSection( wfMessage( 'adminlinks_general' )->text() );
 		$extensionsRow = $generalSection->getRow( 'extensions' );
 
