@@ -314,7 +314,7 @@ END;
 		$deletedPages = [];
 
 		foreach ( $this->mPages as $localPage ) {
-			$remotePage = $this->mAssociatedRemotePackage->getRemoteEquivalent( $localPage );
+			$remotePage = $remotePackage->getRemoteEquivalent( $localPage );
 			if ( $remotePage == null ) {
 				$deletedPages[] = $localPage;
 			}
@@ -324,7 +324,7 @@ END;
 			$deletedPage->deleteWikiPage( $user, $this->mName, false );
 		}
 
-		foreach ( $this->mAssociatedRemotePackage->mPages as $page ) {
+		foreach ( $remotePackage->mPages as $page ) {
 			$page->createOrUpdateWikiPage( $user, $this->mName, false );
 		}
 

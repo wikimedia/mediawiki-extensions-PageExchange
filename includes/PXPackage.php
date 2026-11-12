@@ -29,7 +29,7 @@ abstract class PXPackage {
 	protected $mUser;
 
 	public function populateWithData( ?object $fileData, object $packageData ) {
-		$baseURL = self::getPackageField( 'baseURL', $fileData, $packageData );
+		$baseURL = self::getPackageField( 'baseURL', $fileData, $packageData ) ?? '';
 		$pagesData = self::getPackageField( 'pages', $fileData, $packageData, false );
 		if ( $pagesData !== null ) {
 			foreach ( $pagesData as $pageData ) {
@@ -60,7 +60,7 @@ abstract class PXPackage {
 		$this->mAuthor = self::getPackageField( 'author', $fileData, $packageData );
 		$this->mLanguage = self::getPackageField( 'language', $fileData, $packageData );
 		$this->mURL = self::getPackageField( 'url', $fileData, $packageData );
-		if ( substr( $this->mURL, 0, 4 ) !== 'http' ) {
+		if ( $this->mURL !== null && substr( $this->mURL, 0, 4 ) !== 'http' ) {
 			$this->mURL = null;
 		}
 		$this->mLicenseName = self::getPackageField( 'licenseName', $fileData, $packageData );
