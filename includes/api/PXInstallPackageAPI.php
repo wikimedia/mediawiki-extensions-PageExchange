@@ -9,6 +9,7 @@ class PXInstallPackageAPI extends ApiBase {
 	}
 
 	public function execute() {
+		$this->checkUserRightsAny( 'pageexchange' );
 		$params = $this->extractRequestParams();
 		$packageID = $params['packageid'];
 		$user = $this->getUser();
@@ -82,6 +83,18 @@ class PXInstallPackageAPI extends ApiBase {
 		return [
 			'api.php?action=pxinstallpackage&packageid=com.wikiworks.books-demo-cargo'
 		];
+	}
+
+	public function mustBePosted() {
+		return true;
+	}
+
+	public function needsToken() {
+		return 'csrf';
+	}
+
+	public function isWriteMode() {
+		return true;
 	}
 
 }
