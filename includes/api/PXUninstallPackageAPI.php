@@ -9,6 +9,7 @@ class PXUninstallPackageAPI extends ApiBase {
 	}
 
 	public function execute() {
+		$this->checkUserRightsAny( 'pageexchange' );
 		$params = $this->extractRequestParams();
 		$packageID = $params['packageid'];
 		$deletePages = $params['deletepages'];
@@ -55,6 +56,18 @@ class PXUninstallPackageAPI extends ApiBase {
 			'api.php?action=pxunistallpackage&packageid=com.wikiworks.books-demo-cargo',
 			'api.php?action=pxunistallpackage&packageid=com.wikiworks.books-demo-cargo&deletepages=true'
 		];
+	}
+
+	public function mustBePosted() {
+		return true;
+	}
+
+	public function needsToken() {
+		return 'csrf';
+	}
+
+	public function isWriteMode() {
+		return true;
 	}
 
 }
