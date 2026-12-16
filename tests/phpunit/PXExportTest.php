@@ -225,7 +225,7 @@ class PXExportTest extends MediaWikiIntegrationTestCase {
 		);
 	}
 
-	public function namespaceNames(): array {
+	public static function namespaceNames(): array {
 		return [
 			[ NS_MAIN, 'Main' ],
 			[ NS_FILE, 'File' ],
@@ -244,7 +244,7 @@ class PXExportTest extends MediaWikiIntegrationTestCase {
 		$this->assertEquals( $expected, $this->pp->getNamespaceName( $input ) );
 	}
 
-	public function namespaceValues(): array {
+	public static function namespaceValues(): array {
 		return [
 			[ 0, 'NS_MAIN' ],
 			[ 6, 'NS_FILE' ],
