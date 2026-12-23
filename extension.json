@@ -23,10 +23,13 @@
 	"HookHandlers": {
 		"main": {
 			"class": "PXHooks"
+		},
+		"schema": {
+			"class": "MediaWiki\\Extension\\PageExchange\\SchemaHooks"
 		}
 	},
 	"Hooks": {
-		"LoadExtensionSchemaUpdates": "main",
+		"LoadExtensionSchemaUpdates": "schema",
 		"ResourceLoaderSiteModulePages": "main",
 		"ResourceLoaderSiteStylesModulePages": "main",
 		"AdminLinks": "main"
@@ -73,6 +76,9 @@
 		"PXInstallPackageAPI": "includes/api/PXInstallPackageAPI.php",
 		"PXUpdatePackageAPI": "includes/api/PXUpdatePackageAPI.php",
 		"PXUninstallPackageAPI": "includes/api/PXUninstallPackageAPI.php"
+	},
+	"AutoloadNamespaces": {
+		"MediaWiki\\Extension\\PageExchange\\": "includes/"
 	},
 	"ResourceModules": {
 		"ext.pageexchange": {

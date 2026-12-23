@@ -1,16 +1,9 @@
 <?php
 
 class PXHooks implements
-	\MediaWiki\Installer\Hook\LoadExtensionSchemaUpdatesHook,
 	\MediaWiki\ResourceLoader\Hook\ResourceLoaderSiteModulePagesHook,
 	\MediaWiki\ResourceLoader\Hook\ResourceLoaderSiteStylesModulePagesHook
 {
-
-	public function onLoadExtensionSchemaUpdates( $updater ) {
-		// DB updates.
-		// For now, there's just a single SQL file for all DB types.
-		$updater->addExtensionTable( 'px_packages', __DIR__ . "/../PageExchange.sql" );
-	}
 
 	/**
 	 * Called by the MediaWiki "ResourceLoaderSiteModulePages" hook.
